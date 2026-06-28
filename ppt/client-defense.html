@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>XiaoLiCode Client 客户端版本 · 答辩 PPT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600&family=Noto+Sans+SC:wght@200;300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fafaf8;
+    --ink:#08090d;
+    --grey-1:#f0f0ee;
+    --grey-2:#d7d7d2;
+    --grey-3:#747474;
+    --accent:#002FA7;
+    --accent-bright:#5B7BFF;
+    --accent-on:#fff;
+    --danger:#D7263D;
+    --ok:#0B8F5A;
+    --sans:"Inter","Noto Sans SC","Microsoft YaHei UI",system-ui,sans-serif;
+    --mono:"JetBrains Mono","Consolas",ui-monospace,monospace;
+    --nav-safe-bottom:8vh;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  body.low-power .bg{display:none}
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;background:
+    linear-gradient(90deg, rgba(0,47,167,.055) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(0,47,167,.055) 1px, transparent 1px),
+    radial-gradient(circle at 82% 18%, rgba(0,47,167,.18), transparent 28%),
+    radial-gradient(circle at 12% 82%, rgba(0,47,167,.08), transparent 34%);
+    background-size:48px 48px,48px 48px,100% 100%,100% 100%;}
+  #deck{position:fixed;inset:0;z-index:2;width:100vw;height:100vh}
+  .slide{position:absolute;inset:0;width:100vw;height:100vh;padding:5.5vh 5vw 7vh;display:none;flex-direction:column;background:var(--paper);overflow:hidden}
+  .slide.active{display:flex}
+  .slide.hero{background:rgba(250,250,248,.88);backdrop-filter:blur(1px)}
+  .slide.dark{background:var(--ink);color:var(--paper)}
+  .slide.blue{background:var(--accent);color:var(--accent-on)}
+  .chrome{display:flex;justify-content:space-between;align-items:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:inherit;opacity:.68;margin-bottom:4vh}
+  .foot{margin-top:auto;padding-top:2vh;border-top:1px solid rgba(127,127,127,.35);display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.62}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:2.2vh}
+  .dark .kicker,.blue .kicker{color:var(--accent-bright)}
+  .h-hero{font-weight:200;font-size:min(7.4vw,13vh);line-height:.96;letter-spacing:-.04em}
+  .h-zh{font-weight:200;font-size:min(6.1vw,10.8vh);line-height:1.02;letter-spacing:-.03em}
+  .h-xl{font-weight:200;font-size:min(5.2vw,9.4vh);line-height:1.02;letter-spacing:-.03em}
+  .h-md{font-weight:300;font-size:min(2.4vw,4.3vh);line-height:1.18;letter-spacing:-.015em}
+  .lead{font-size:min(1.45vw,2.6vh);line-height:1.52;font-weight:350;color:#373737;max-width:58vw}
+  .dark .lead{color:#d8d8d2}.blue .lead{color:#eef2ff}
+  .body{font-size:min(1.03vw,1.9vh);line-height:1.62;color:#525252}.dark .body{color:#d0d0ca}.blue .body{color:#e9edff}
+  .mono{font-family:var(--mono);letter-spacing:.08em}
+  .grid-12{display:grid;grid-template-columns:repeat(12,1fr);gap:2.3vh 1.25vw;align-items:start;min-height:0}
+  .span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+  .card{border-top:2px solid currentColor;padding-top:1.6vh;min-height:13vh}
+  .card.fill{background:var(--grey-1);border:0;padding:2.2vh 1.6vw}.dark .card.fill{background:#161923}.blue .card.fill{background:rgba(255,255,255,.12)}
+  .card.accent{background:var(--accent);color:var(--accent-on);border:0;padding:2.2vh 1.6vw}.blue .card.accent{background:#fff;color:var(--accent)}
+  .label{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#737373;margin-bottom:1.1vh}.dark .label,.blue .label{color:#c7c7c7}
+  .num{font-size:min(6vw,10vh);font-weight:800;line-height:.86;letter-spacing:-.05em;font-feature-settings:"tnum"}.num .unit{font-size:.24em;font-weight:500;margin-left:.1em;vertical-align:.42em}
+  .mega{font-size:min(19vw,32vh);font-weight:800;line-height:.78;letter-spacing:-.065em;color:var(--accent);font-feature-settings:"tnum"}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw;margin-top:5vh}.step{border-top:2px solid currentColor;padding-top:1.4vh}.step b{display:block;font-size:1.18vw;margin:.6vh 0}.step p{font-size:.86vw;line-height:1.45;color:#666}.dark .step p{color:#c8c8c0}
+  .timeline{display:grid;grid-template-columns:120px 1fr;gap:2vw;margin-top:4vh}.tl-row{display:contents}.tl-year{font-family:var(--mono);color:var(--accent);padding:1.5vh 0;border-top:1px solid var(--grey-2)}.tl-text{padding:1.5vh 0;border-top:1px solid var(--grey-2)}
+  .matrix{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--grey-2);border:1px solid var(--grey-2)}.cell{background:var(--paper);padding:2.3vh 1.4vw;min-height:15vh}.dark .cell{background:#11131a}.cell strong{display:block;font-size:1.2vw;margin-bottom:1vh}
+  .terminal{background:#07080b;color:#dbe7ff;border:1px solid #283047;padding:2vh 1.4vw;font-family:var(--mono);font-size:.9vw;line-height:1.5;min-height:36vh;white-space:pre-wrap}.terminal .blue-t{color:#7da0ff}.terminal .green{color:#62d38b}.terminal .red{color:#ff6b7a}
+  .split{display:grid;grid-template-columns:5fr 7fr;gap:4vw;align-items:start;flex:1;min-height:0}.right-panel{height:66vh;overflow:hidden;border:1px solid var(--grey-2);background:#fff}.dark .right-panel{background:#10131a;border-color:#303543}
+  .ui-mock{height:100%;display:grid;grid-template-rows:44px 1fr;background:#0f1117;color:#e7eaf0;font-family:var(--sans)}.ui-top{display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #2d3340;font-family:var(--mono);font-size:11px}.ui-main{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;padding:14px}.chat,.panels{border:1px solid #2d3340;background:#151924;padding:12px;overflow:hidden}.msg{padding:10px;border-bottom:1px solid #2d3340;font-size:13px}.input{margin-top:14px;border:1px solid #3a4260;padding:12px;color:#9aa7ff}.pill{display:inline-block;background:#002fa7;color:#fff;padding:4px 8px;font-size:10px;margin:3px;font-family:var(--mono)}
+  .quote{font-size:min(4.6vw,8.2vh);font-weight:200;line-height:1.08;letter-spacing:-.03em;max-width:78vw}.quote em{font-style:normal;color:var(--accent)}
+  .nav{position:fixed;right:3vw;bottom:2.4vh;z-index:20;display:flex;gap:10px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--grey-3)}
+  .nav button{border:1px solid var(--grey-2);background:rgba(250,250,248,.8);padding:7px 10px;font-family:var(--mono);cursor:pointer}.nav button:focus{outline:2px solid var(--accent);outline-offset:2px}
+  .progress{position:fixed;left:0;bottom:0;height:3px;background:var(--accent);z-index:30;transition:width .35s ease}
+  .index{position:fixed;inset:0;background:rgba(250,250,248,.96);z-index:40;display:none;padding:6vh 5vw;overflow:auto}.index.show{display:block}.index-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.thumb{border:1px solid var(--grey-2);padding:16px;min-height:120px;background:#fff;cursor:pointer}.thumb b{display:block;font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:10px}.thumb span{font-size:18px;font-weight:300}
+  @media(max-width:900px){.grid-12,.split{grid-template-columns:1fr}.span-3,.span-4,.span-5,.span-6,.span-7,.span-8,.span-12{grid-column:span 1}.slide{padding:5vh 6vw 8vh}.h-hero,.h-zh,.h-xl{font-size:12vw}.lead{font-size:4vw;max-width:none}.steps{grid-template-columns:1fr}.right-panel{height:42vh}.index-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div id="deck">
+  <section class="slide hero active" data-title="封面">
+    <div class="chrome"><span>XiaoLiCode / Client Defense</span><span>React · TS · Desktop Client</span></div>
+    <div style="margin-top:8vh">
+      <div class="kicker">Graduation Defense Deck</div>
+      <h1 class="h-zh">XiaoLiCode<br>Client 客户端版本</h1>
+      <p class="lead" style="margin-top:4vh">把终端里的 Coding Agent 执行链路，改造成可观察、可审查、可回滚的客户端工作台。</p>
+    </div>
+    <div class="foot"><span>Presenter · 李云毅</span><span>01 / 16</span></div>
+  </section>
+
+  <section class="slide" data-title="问题定义">
+    <div class="chrome"><span>01 / Problem</span><span>Terminal Is Not Enough</span></div>
+    <div class="grid-12" style="margin-top:4vh">
+      <div class="span-7">
+        <div class="kicker">核心矛盾</div>
+        <h2 class="h-xl">Agent 已经会做事，用户却看不清它怎么做。</h2>
+      </div>
+      <div class="span-5">
+        <p class="lead">终端交互能完成任务，但不适合展示复杂执行过程：计划、已读文件、工具调用、diff、测试、token 与回滚点混在日志里。</p>
+      </div>
+      <div class="span-3 card"><div class="label">Plan</div><p class="body">计划需要被审核，而不是埋在对话里。</p></div>
+      <div class="span-3 card"><div class="label">Trace</div><p class="body">文件读取和工具调用需要有轨迹。</p></div>
+      <div class="span-3 card"><div class="label">Diff</div><p class="body">代码变化需要可视化审查。</p></div>
+      <div class="span-3 card"><div class="label">Rollback</div><p class="body">出错后必须知道回到哪里。</p></div>
+    </div>
+    <div class="foot"><span>需求来自真实 Coding Agent 使用链路</span><span>02 / 16</span></div>
+  </section>
+
+  <section class="slide dark" data-title="目标">
+    <div class="chrome"><span>02 / Goal</span><span>Observable Agent</span></div>
+    <div class="grid-12" style="align-items:end;flex:1">
+      <div class="span-5"><div class="mega">7</div><div class="label">Visible Panels</div></div>
+      <div class="span-7">
+        <h2 class="h-xl">把 Agent 的黑箱过程拆成 7 个可审查面板。</h2>
+        <div class="steps">
+          <div class="step"><span class="mono">01</span><b>计划</b><p>Plan Mode 与审批状态</p></div>
+          <div class="step"><span class="mono">02</span><b>文件</b><p>已读文件与搜索轨迹</p></div>
+          <div class="step"><span class="mono">03</span><b>图谱</b><p>CodeGraph 结果或空状态</p></div>
+          <div class="step"><span class="mono">04</span><b>变更</b><p>代码 diff 与来源</p></div>
+          <div class="step"><span class="mono">05</span><b>验收</b><p>测试结果、token、回滚</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>不是重写 Agent，而是让 Agent 可观察</span><span>03 / 16</span></div>
+  </section>
+
+  <section class="slide" data-title="边界原则">
+    <div class="chrome"><span>03 / Boundary</span><span>Backend Logic Frozen</span></div>
+    <div class="split">
+      <div>
+        <div class="kicker">不可动的底线</div>
+        <h2 class="h-xl">后端逻辑保持不变。</h2>
+        <p class="lead" style="margin-top:3vh">Client 只做展示、适配和交互入口，不改变 Agent 主循环、LLM、工具、权限、会话、回滚、MCP、Memory。</p>
+      </div>
+      <div class="matrix">
+        <div class="cell"><strong>Agent</strong><p class="body">主循环、工具调度、上下文压缩</p></div>
+        <div class="cell"><strong>LLM</strong><p class="body">Anthropic / OpenAI / Compat</p></div>
+        <div class="cell"><strong>Tools</strong><p class="body">Read / Write / Bash / Grep / Glob</p></div>
+        <div class="cell"><strong>Permission</strong><p class="body">危险命令拦截与人工确认</p></div>
+        <div class="cell"><strong>Session</strong><p class="body">JSONL 会话恢复</p></div>
+        <div class="cell"><strong>FileHistory</strong><p class="body">快照与 rewind</p></div>
+        <div class="cell"><strong>MCP</strong><p class="body">外部工具扩展</p></div>
+        <div class="cell"><strong>Memory</strong><p class="body">长期记忆与召回</p></div>
+      </div>
+    </div>
+    <div class="foot"><span>前端只消费事件，不绕过权限</span><span>04 / 16</span></div>
+  </section>
+
+  <section class="slide blue" data-title="形态纠偏">
+    <div class="chrome"><span>04 / Client Form</span><span>Not Just A Web Page</span></div>
+    <div style="margin-top:8vh">
+      <h2 class="h-zh">这里的 Client，应该是桌面客户端体验。</h2>
+      <p class="lead" style="margin-top:4vh;max-width:72vw">Web 技术栈用于渲染界面，但交付形态应面向本地开发者：一个可启动、可连接本地工作区、可复用安全权限链路的客户端。</p>
+    </div>
+    <div class="grid-12" style="margin-top:7vh">
+      <div class="span-4 card fill"><div class="label">Renderer</div><p class="body">React 负责可视化工作台。</p></div>
+      <div class="span-4 card fill"><div class="label">Bridge</div><p class="body">安全暴露有限动作，不开放任意 shell/file API。</p></div>
+      <div class="span-4 card fill"><div class="label">Core</div><p class="body">仍由现有 Agent 后端负责执行。</p></div>
+    </div>
+    <div class="foot"><span>技术是 Web，体验是本地客户端</span><span>05 / 16</span></div>
+  </section>
+
+  <section class="slide" data-title="架构方案">
+    <div class="chrome"><span>05 / Architecture</span><span>Bridge · Adapter · Store</span></div>
+    <div class="grid-12">
+      <div class="span-5">
+        <div class="kicker">三层拆分</div>
+        <h2 class="h-xl">把执行权留给后端，把表达权交给客户端。</h2>
+      </div>
+      <div class="span-7 terminal"><span class="blue-t">User Action</span>
+  ↓ submitPrompt / approvePermission / rollback
+<span class="blue-t">Client Bridge</span>
+  ↓ event forwarding only
+<span class="green">Existing Agent Core</span>
+  ↓ AgentEvent stream
+<span class="blue-t">Event Adapter</span>
+  ↓ derive ViewModel
+<span class="green">Zustand Store</span>
+  ↓ selectors
+<span class="blue-t">Client Workspace UI</span></div>
+      <div class="span-4 card"><div class="label">Bridge</div><p class="body">只做事件转发和用户动作提交。</p></div>
+      <div class="span-4 card"><div class="label">Adapter</div><p class="body">将 tool_result 派生为 read files / tests / diff / CodeGraph。</p></div>
+      <div class="span-4 card"><div class="label">Store</div><p class="body">保存 ViewModel，不保存后端核心实例。</p></div>
+    </div>
+    <div class="foot"><span>单向数据流降低耦合</span><span>06 / 16</span></div>
+  </section>
+
+
+
+  <section class="slide" data-title="技术架构：桌面壳">
+    <div class="chrome"><span>06 / Tech Architecture</span><span>Desktop Shell</span></div>
+    <div class="grid-12" style="margin-top:3vh">
+      <div class="span-5">
+        <div class="kicker">技术架构 01</div>
+        <h2 class="h-xl">客户端不是网页地址，而是本地桌面壳 + 安全渲染层。</h2>
+        <p class="lead" style="margin-top:3vh">Renderer 负责界面，Main/Bridge 负责受控动作转发；本地文件、命令、回滚能力仍然必须经过既有 Agent 与权限链路。</p>
+      </div>
+      <div class="span-7 terminal"><span class="blue-t">Desktop Main Process</span>
+  create window / manage lifecycle / own local runtime
+<span class="green">Secure Preload Bridge</span>
+  expose limited API: submitPrompt, approvePermission, rollback
+<span class="blue-t">Renderer Client</span>
+  React workspace / panels / keyboard interaction
+<span class="red">Forbidden</span>
+  no arbitrary runShell(command)
+  no arbitrary writeFile(path, content)</div>
+      <div class="span-4 card"><div class="label">Window</div><p class="body">承载客户端工作台，记住窗口大小与工作区。</p></div>
+      <div class="span-4 card"><div class="label">Preload</div><p class="body">只暴露白名单动作，隔离 Node 能力。</p></div>
+      <div class="span-4 card"><div class="label">Renderer</div><p class="body">只消费 ViewModel，不直接触碰后端对象。</p></div>
+    </div>
+    <div class="foot"><span>桌面客户端壳是交付形态，Web 技术是渲染手段</span><span>07 / 16</span></div>
+  </section>
+
+  <section class="slide dark" data-title="技术架构：事件流">
+    <div class="chrome"><span>07 / Tech Architecture</span><span>Event Stream</span></div>
+    <div class="grid-12" style="align-items:end;flex:1">
+      <div class="span-5">
+        <div class="num">1</div>
+        <div class="label">Single Source Of Truth</div>
+      </div>
+      <div class="span-7">
+        <h2 class="h-xl">所有可视化都来自 AgentEvent，不再从 UI 反推业务状态。</h2>
+        <div class="timeline">
+          <div class="tl-row"><div class="tl-year">LLM</div><div class="tl-text"><b>stream_text / thinking</b><p class="body">驱动对话区和当前运行状态。</p></div></div>
+          <div class="tl-row"><div class="tl-year">TOOL</div><div class="tl-text"><b>tool_use / tool_result</b><p class="body">驱动工具时间线、已读文件、测试、diff、CodeGraph。</p></div></div>
+          <div class="tl-row"><div class="tl-year">COST</div><div class="tl-text"><b>usage</b><p class="body">驱动 token 面板与成本估算。</p></div></div>
+          <div class="tl-row"><div class="tl-year">SAFE</div><div class="tl-text"><b>permission request</b><p class="body">驱动权限弹窗，不绕过后端判断。</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>事件是事实来源，UI 只是投影</span><span>08 / 16</span></div>
+  </section>
+
+  <section class="slide" data-title="技术架构：ViewModel">
+    <div class="chrome"><span>08 / Tech Architecture</span><span>ViewModel Contract</span></div>
+    <div class="grid-12">
+      <div class="span-5">
+        <div class="kicker">技术架构 03</div>
+        <h2 class="h-xl">Adapter 把原始事件翻译成稳定的展示契约。</h2>
+        <p class="lead" style="margin-top:3vh">后端对象复杂、生命周期长；前端只需要稳定的 ToolCallVM、ReadFileVM、DiffVM、TestResultVM、TokenUsageVM。</p>
+      </div>
+      <div class="span-7 matrix">
+        <div class="cell"><strong>ToolCallVM</strong><p class="body">工具名、参数、状态、耗时、输出摘要</p></div>
+        <div class="cell"><strong>ReadFileVM</strong><p class="body">路径、来源工具、搜索 pattern、读取结果</p></div>
+        <div class="cell"><strong>DiffVM</strong><p class="body">变更文件、增删统计、unified diff</p></div>
+        <div class="cell"><strong>TestResultVM</strong><p class="body">命令、passed/failed/unknown、失败片段</p></div>
+        <div class="cell"><strong>CodeGraphVM</strong><p class="body">raw output、节点边或明确空状态</p></div>
+        <div class="cell"><strong>TokenUsageVM</strong><p class="body">当前回合、累计、cache token</p></div>
+        <div class="cell"><strong>RollbackVM</strong><p class="body">快照索引、摘要、文件数、动作</p></div>
+        <div class="cell"><strong>PlanVM</strong><p class="body">计划内容、审批状态、关联工具</p></div>
+      </div>
+    </div>
+    <div class="foot"><span>稳定 ViewModel 让 UI 不依赖后端内部结构</span><span>09 / 16</span></div>
+  </section>
+
+  <section class="slide blue" data-title="技术架构：安全交互">
+    <div class="chrome"><span>09 / Tech Architecture</span><span>Security Boundary</span></div>
+    <div style="margin-top:6vh">
+      <h2 class="h-zh">安全边界不在按钮上，<br>而在 Bridge 允许什么。</h2>
+      <p class="lead" style="margin-top:4vh;max-width:74vw">客户端只能提交用户意图和确认结果；实际写文件、跑命令、回滚，仍由现有 ToolRegistry、PermissionChecker、FileHistory 执行。</p>
+    </div>
+    <div class="grid-12" style="margin-top:6vh">
+      <div class="span-4 card fill"><div class="label">Allowed</div><p class="body">submitPrompt / approvePermission / answerQuestion / rollback</p></div>
+      <div class="span-4 card fill"><div class="label">Denied</div><p class="body">renderer 直接 runShell、writeFile、force rollback</p></div>
+      <div class="span-4 card fill"><div class="label">Auditable</div><p class="body">所有高风险动作都有工具事件、权限原因与结果记录</p></div>
+    </div>
+    <div class="foot"><span>客户端体验升级，但安全语义不降级</span><span>10 / 16</span></div>
+  </section>
+
+  <section class="slide" data-title="客户端界面">
+    <div class="chrome"><span>10 / Interface</span><span>Workspace Mock</span></div>
+    <div class="split">
+      <div>
+        <div class="kicker">交互工作台</div>
+        <h2 class="h-xl">左侧对话，右侧证据。</h2>
+        <p class="lead" style="margin-top:3vh">对话栏必须能输入、发送、中断；右侧面板必须随着 AgentEvent 实时更新，而不是静态展示。</p>
+      </div>
+      <div class="right-panel">
+        <div class="ui-mock">
+          <div class="ui-top"><span>● XiaoLiCode Client</span><span>Mode: default</span><span>Tokens: 1280 / 420</span></div>
+          <div class="ui-main">
+            <div class="chat">
+              <div class="msg"><b>User</b><br>实现 dashboard 并运行测试</div>
+              <div class="msg"><b>Agent</b><br>我会先读取架构文档，再生成计划。</div>
+              <div class="input">输入任务，按 Enter 发送…</div>
+            </div>
+            <div class="panels">
+              <span class="pill">Plan</span><span class="pill">Tools</span><span class="pill">Diff</span><span class="pill">Tests</span>
+              <div class="msg"><b>ReadFile</b><br>doc/前端技术架构文档.md</div>
+              <div class="msg"><b>Bash</b><br>bun test --coverage · passed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>下一轮实现重点：真实输入交互 + desktop shell</span><span>11 / 16</span></div>
+  </section>
+
+  <section class="slide dark" data-title="模块矩阵">
+    <div class="chrome"><span>11 / Modules</span><span>Feature Matrix</span></div>
+    <div class="grid-12" style="margin-top:2vh">
+      <div class="span-4"><h2 class="h-xl">客户端功能矩阵</h2></div>
+      <div class="span-8 matrix">
+        <div class="cell"><strong>Conversation</strong><p class="body">输入、流式输出、中断</p></div>
+        <div class="cell"><strong>Plan</strong><p class="body">计划内容与审批</p></div>
+        <div class="cell"><strong>Tools</strong><p class="body">工具时间线</p></div>
+        <div class="cell"><strong>Read Files</strong><p class="body">读取与搜索轨迹</p></div>
+        <div class="cell"><strong>CodeGraph</strong><p class="body">查询结果 / 空状态</p></div>
+        <div class="cell"><strong>Diff</strong><p class="body">变更文件与行级 diff</p></div>
+        <div class="cell"><strong>Tests</strong><p class="body">测试命令与结果</p></div>
+        <div class="cell"><strong>Rollback</strong><p class="body">快照与恢复动作</p></div>
+      </div>
+    </div>
+    <div class="foot"><span>模块按 ViewModel 解耦</span><span>12 / 16</span></div>
+  </section>
+
+  <section class="slide" data-title="实现进度">
+    <div class="chrome"><span>12 / Current Build</span><span>What Has Been Implemented</span></div>
+    <div class="grid-12" style="margin-top:4vh">
+      <div class="span-6">
+        <div class="kicker">当前已落地</div>
+        <h2 class="h-xl">文档链路、Client 骨架、适配层、Store、基础面板、测试。</h2>
+      </div>
+      <div class="span-6">
+        <div class="timeline">
+          <div class="tl-row"><div class="tl-year">DOC</div><div class="tl-text"><b>需求 / 逻辑架构 / 技术选型 / 技术架构</b><p class="body">完整沉淀到 doc 目录。</p></div></div>
+          <div class="tl-row"><div class="tl-year">CODE</div><div class="tl-text"><b>src/client</b><p class="body">新增 React + TS + Zustand 分层。</p></div></div>
+          <div class="tl-row"><div class="tl-year">TEST</div><div class="tl-text"><b>129 pass</b><p class="body">覆盖适配层、store、bridge 与派生面板。</p></div></div>
+          <div class="tl-row"><div class="tl-year">BUILD</div><div class="tl-text"><b>Vite build passed</b><p class="body">可生成 client 静态资源。</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>从设计文档到可运行原型</span><span>13 / 16</span></div>
+  </section>
+
+  <section class="slide" data-title="测试验收">
+    <div class="chrome"><span>13 / Verification</span><span>Coverage</span></div>
+    <div class="grid-12" style="align-items:end;flex:1">
+      <div class="span-5">
+        <div class="num">80.37<span class="unit">%</span></div>
+        <div class="label">Function Coverage</div>
+      </div>
+      <div class="span-7">
+        <h2 class="h-xl">自测覆盖率超过 80% 底线。</h2>
+        <div class="grid-12" style="margin-top:4vh">
+          <div class="span-4 card"><div class="label">Tests</div><div class="num" style="font-size:4vw">129</div><p class="body">全部通过</p></div>
+          <div class="span-4 card"><div class="label">Expect</div><div class="num" style="font-size:4vw">326</div><p class="body">断言调用</p></div>
+          <div class="span-4 card"><div class="label">Lines</div><div class="num" style="font-size:4vw">83.42<span class="unit">%</span></div><p class="body">行覆盖率</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>bun test --coverage</span><span>14 / 16</span></div>
+  </section>
+
+  <section class="slide" data-title="问题与改进">
+    <div class="chrome"><span>14 / Honest Review</span><span>Next Fixes</span></div>
+    <div class="grid-12">
+      <div class="span-5">
+        <div class="kicker">当前缺口</div>
+        <h2 class="h-xl">原型不是终点，客户端体验还要补齐。</h2>
+      </div>
+      <div class="span-7">
+        <div class="card accent"><div class="label">Priority 01</div><h3 class="h-md">从 Web 页面升级为桌面客户端壳</h3><p class="body" style="color:#eef2ff;margin-top:1vh">Electron / Tauri 形态，保留 context isolation，不暴露任意命令 API。</p></div>
+        <div class="card fill" style="margin-top:2vh"><div class="label">Priority 02</div><h3 class="h-md">补齐真实对话交互</h3><p class="body">输入框、发送、中断、消息滚动、快捷键、权限弹窗闭环。</p></div>
+        <div class="card fill" style="margin-top:2vh"><div class="label">Priority 03</div><h3 class="h-md">接入真实 Agent Bridge</h3><p class="body">替换 mock bridge，将后端事件稳定推送给客户端工作台。</p></div>
+      </div>
+    </div>
+    <div class="foot"><span>承认问题，给出可执行修复路径</span><span>15 / 16</span></div>
+  </section>
+
+  <section class="slide hero dark" data-title="总结">
+    <div class="chrome"><span>15 / Closing</span><span>Takeaway</span></div>
+    <div style="margin-top:10vh">
+      <p class="quote">XiaoLiCode Client 的价值不是“换个界面”，而是让 Coding Agent 的每一步都能被<em>看见、理解、审查、回滚</em>。</p>
+      <p class="lead" style="margin-top:5vh">下一步：将当前 Web renderer 包装为真正的本地客户端，并接入真实 Agent Bridge，完成从原型到可用产品的闭环。</p>
+    </div>
+    <div class="foot"><span>Thank You</span><span>16 / 16</span></div>
+  </section>
+</div>
+
+<div class="nav"><button id="prev">←</button><span id="counter">1 / 16</span><button id="next">→</button><span>ESC 索引 · B 静态</span></div>
+<div class="progress" id="progress"></div>
+<div class="index" id="index"><h2 class="h-md" style="margin-bottom:24px">Slides</h2><div class="index-grid" id="indexGrid"></div></div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let current=0;
+const counter=document.getElementById('counter');
+const progress=document.getElementById('progress');
+const index=document.getElementById('index');
+const indexGrid=document.getElementById('indexGrid');
+function show(i){
+  current=(i+slides.length)%slides.length;
+  slides.forEach((s,idx)=>s.classList.toggle('active',idx===current));
+  counter.textContent=`${current+1} / ${slides.length}`;
+  progress.style.width=`${((current+1)/slides.length)*100}%`;
+}
+document.getElementById('prev').onclick=()=>show(current-1);
+document.getElementById('next').onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){show(current+1)}
+  if(e.key==='ArrowLeft'){show(current-1)}
+  if(e.key==='Escape'){index.classList.toggle('show')}
+  if(e.key.toLowerCase()==='b'){document.body.classList.toggle('low-power')}
+});
+let wheelLock=false;
+document.addEventListener('wheel',e=>{
+  if(wheelLock) return;
+  wheelLock=true;
+  show(current+(e.deltaY>0?1:-1));
+  setTimeout(()=>wheelLock=false,520);
+},{passive:true});
+slides.forEach((s,i)=>{
+  const t=document.createElement('div');
+  t.className='thumb';
+  t.innerHTML=`<b>${String(i+1).padStart(2,'0')}</b><span>${s.dataset.title||'Slide'}</span>`;
+  t.onclick=()=>{index.classList.remove('show');show(i)};
+  indexGrid.appendChild(t);
+});
+show(0);
+</script>
+</body>
+</html>
